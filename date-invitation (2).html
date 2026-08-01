@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush-1:#f7e9ea;
+    --blush-2:#f3dde1;
+    --card:#fffaf8;
+    --ink:#5b3540;
+    --ink-soft:#8a6068;
+    --rose:#b8737f;
+    --rose-deep:#98505d;
+    --gold:#c8a04d;
+    --line: rgba(184,115,127,0.25);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+    background:
+      radial-gradient(circle at 20% 15%, var(--blush-1), transparent 55%),
+      radial-gradient(circle at 80% 85%, var(--blush-2), transparent 55%),
+      linear-gradient(180deg, #fdf5f4, #f7e6e8);
+    font-family:'Cormorant Garamond', serif;
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+
+  .stage{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    position:relative;
+  }
+
+  /* ambient floating petals */
+  .petal{
+    position:fixed;
+    top:-40px;
+    font-size:18px;
+    opacity:0.55;
+    pointer-events:none;
+    animation:fall linear infinite;
+    color:var(--rose);
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));
+    z-index:0;
+  }
+  @keyframes fall{
+    0%{ transform:translateY(-5vh) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.6; }
+    90%{ opacity:0.5; }
+    100%{ transform:translateY(105vh) translateX(40px) rotate(200deg); opacity:0; }
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:440px;
+    background:var(--card);
+    border-radius:22px;
+    padding:46px 36px 38px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.7) inset,
+      0 20px 50px -18px rgba(91,53,64,0.35);
+    text-align:center;
+    border:1px solid var(--line);
+    display:none;
+    animation:rise 0.7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .card.active{ display:block; }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(18px) scale(0.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:15px;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+  }
+
+  h1,h2{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    color:var(--rose-deep);
+    line-height:1.25;
+    margin:0 0 14px;
+  }
+  h1{ font-size:30px; }
+  h2{ font-size:24px; }
+
+  p.copy{
+    font-size:19px;
+    line-height:1.5;
+    color:var(--ink);
+    margin:0 0 26px;
+  }
+
+  .seal{
+    width:64px; height:64px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #d98a97, var(--rose-deep));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff5f2; font-size:26px;
+    box-shadow: 0 8px 18px -6px rgba(152,80,93,0.55);
+  }
+
+  .btn{
+    font-family:'Cormorant Garamond', serif;
+    font-size:18px;
+    letter-spacing:0.02em;
+    padding:14px 30px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color:#fff5f2;
+    box-shadow:0 10px 22px -10px rgba(152,80,93,0.7);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 14px 26px -10px rgba(152,80,93,0.8); }
+  .btn:active{ transform:translateY(0); }
+
+  .btn.ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    box-shadow:none;
+  }
+
+  .row{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:6px; }
+
+  .field{
+    text-align:left;
+    margin-bottom:16px;
+  }
+  .field label{
+    display:block;
+    font-family:'Playfair Display', serif;
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    letter-spacing:0.02em;
+  }
+  .field input, .field select{
+    width:100%;
+    font-family:'Cormorant Garamond', serif;
+    font-size:17px;
+    padding:11px 14px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fffdfc;
+    color:var(--ink);
+    outline:none;
+  }
+  .field input:focus, .field select:focus{
+    border-color:var(--rose);
+  }
+
+  .vibes{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .vibe{
+    border:1px solid var(--line);
+    background:#fffdfc;
+    border-radius:14px;
+    padding:14px 6px;
+    cursor:pointer;
+    font-size:15px;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .vibe span{ display:block; font-size:22px; margin-bottom:6px; }
+  .vibe.selected{
+    border-color:var(--rose);
+    background:#fbeef0;
+    color:var(--rose-deep);
+  }
+
+  .heart-row{ margin:14px 0 22px; letter-spacing:6px; color:var(--rose); font-size:16px; }
+
+  .footnote{
+    font-size:14px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-top:18px;
+  }
+
+  .no-btn{
+    transition: transform 0.25s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage"></div>
+
+<!-- Hidden form so Netlify captures her answers. Do not remove or rename fields. -->
+<form name="date-response" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="chosenDate" />
+  <input type="text" name="chosenTime" />
+  <input type="text" name="chosenVibe" />
+  <input type="text" name="answer" />
+</form>
+
+<script>
+/* ---------- ambient petals ---------- */
+const stage = document.getElementById('stage');
+for(let i=0;i<14;i++){
+  const p = document.createElement('div');
+  p.className='petal';
+  p.textContent = Math.random()>0.5 ? '❀' : '♡';
+  p.style.left = Math.random()*100+'vw';
+  p.style.fontSize = (12+Math.random()*14)+'px';
+  p.style.animationDuration = (10+Math.random()*10)+'s';
+  p.style.animationDelay = (Math.random()*10)+'s';
+  document.body.appendChild(p);
+}
+
+/* ---------- customize these ---------- */
+const YOUR_NAME = "Me";
+const THEIR_NAME = "You";
+
+/* ---------- state ---------- */
+let chosenDate = "";
+let chosenTime = "";
+let chosenVibe = "";
+let noClicks = 0;
+
+function encodeForm(data){
+  return Object.keys(data).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(data[k])).join('&');
+}
+
+function submitAnswer(){
+  fetch('/', {
+    method:'POST',
+    headers:{ 'Content-Type':'application/x-www-form-urlencoded' },
+    body: encodeForm({
+      'form-name':'date-response',
+      chosenDate,
+      chosenTime,
+      chosenVibe,
+      answer: noClicks >= 3 ? 'said yes after hesitating' : 'said yes right away'
+    })
+  }).catch(()=>{ /* fails silently if offline; page still works for her */ });
+}
+
+function render(step){
+  stage.innerHTML = "";
+  const card = document.createElement('div');
+  card.className = 'card active';
+  card.innerHTML = steps[step]();
+  stage.appendChild(card);
+  bind(step);
+}
+
+const steps = {
+
+  1: () => `
+    <div class="seal">✦</div>
+    <p class="eyebrow">a small letter, for ${THEIR_NAME}</p>
+    <h1>Before you scroll any further —</h1>
+    <p class="copy">I wrote something. It's short, it's a little nervous, and it's entirely for you.</p>
+    <button class="btn" id="open">Open it</button>
+  `,
+
+  2: () => `
+    <p class="eyebrow">${YOUR_NAME} would like to ask</p>
+    <h1>Will you go on a date with me?</h1>
+    <p class="copy">No pressure. Okay, maybe a little pressure. 🌷</p>
+    <div class="row">
+      <button class="btn" id="yes">Yes ♡</button>
+      <button class="btn ghost no-btn" id="no">not sure</button>
+    </div>
+  `,
+
+  3: () => `
+    <h1>You said yes.</h1>
+    <p class="copy">I had three backup plans in case you said no. I'm relieved I don't need them.</p>
+    <button class="btn" id="next3">continue →</button>
+  `,
+
+  4: () => `
+    <h2>So — when are you free?</h2>
+    <div class="field">
+      <label>Pick a day</label>
+      <input type="date" id="dateInput">
+    </div>
+    <div class="field">
+      <label>What time?</label>
+      <select id="timeInput">
+        <option value="">Select a time…</option>
+        ${["5:00 PM","5:30 PM","6:00 PM","6:30 PM","7:00 PM","7:30 PM","8:00 PM"].map(t=>`<option>${t}</option>`).join("")}
+      </select>
+    </div>
+    <button class="btn" id="next4" style="width:100%">lock it in</button>
+  `,
+
+  5: () => `
+    <h2>What are we in the mood for?</h2>
+    <p class="footnote" style="margin-top:-8px;margin-bottom:18px;">pick whatever sounds right tonight</p>
+    <div class="vibes">
+      ${["🍝 Pasta","🍣 Sushi","🍕 Pizza","🌮 Tacos","🍜 Ramen","🥂 Surprise me"].map(v=>`<div class="vibe" data-v="${v}">${v.split(' ')[0]}<br>${v.split(' ').slice(1).join(' ')}</div>`).join("")}
+    </div>
+    <button class="btn" id="next5" style="width:100%">that's the one</button>
+  `,
+
+  6: () => `
+    <h1>It's a date. 🕊️</h1>
+    <p class="copy">${chosenDate ? chosenDate : "That day"}${chosenTime ? " · " + chosenTime : ""}${chosenVibe ? " · " + chosenVibe : ""}</p>
+    <div class="heart-row">♡ ♡ ♡ ♡ ♡</div>
+    <p class="copy" style="font-size:17px;">I'll come find you. Wear whatever makes you feel good — you always do.</p>
+    <p class="footnote">P.S. yes, I really did make this myself, just for you.</p>
+  `
+};
+
+function bind(step){
+  if(step===1){
+    document.getElementById('open').onclick = () => render(2);
+  }
+  if(step===2){
+    document.getElementById('yes').onclick = () => render(3);
+    const no = document.getElementById('no');
+    no.onclick = (e) => {
+      noClicks++;
+      if(noClicks < 3){
+        const dx = (Math.random()-0.5)*140;
+        const dy = (Math.random()-0.5)*40;
+        no.style.transform = `translate(${dx}px,${dy}px)`;
+        no.textContent = ["not sure","really?","try again","last chance…"][Math.min(noClicks,3)] ;
+      } else {
+        render(3);
+      }
+    };
+  }
+  if(step===3){
+    document.getElementById('next3').onclick = () => render(4);
+  }
+  if(step===4){
+    document.getElementById('next4').onclick = () => {
+      const d = document.getElementById('dateInput').value;
+      const t = document.getElementById('timeInput').value;
+      chosenDate = d ? new Date(d+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}) : "";
+      chosenTime = t;
+      render(5);
+    };
+  }
+  if(step===5){
+    document.querySelectorAll('.vibe').forEach(el=>{
+      el.onclick = () => {
+        document.querySelectorAll('.vibe').forEach(v=>v.classList.remove('selected'));
+        el.classList.add('selected');
+        chosenVibe = el.dataset.v.split(' ').slice(1).join(' ');
+      };
+    });
+    document.getElementById('next5').onclick = () => { submitAnswer(); render(6); };
+  }
+}
+
+render(1);
+</script>
+
+</body>
+</html>
